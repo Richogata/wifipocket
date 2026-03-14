@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiFi Pocket Pro — Routeur 4G/5G | 50 000 FCFA — Lomé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#050A14;--muted:#64748B;--border:#E4EAF1;--surface:#F7F9FC;
+  --blue:#1A56FF;--glow:rgba(26,86,255,.18);
+  --cyan:#00CFFF;--green:#00C16A;--red:#FF3B3B;--gold:#FFB800;
+  --rxl:28px;--rlg:20px;--rmd:14px;--rpill:999px;
+  --ease:cubic-bezier(0.16,1,0.3,1);--spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Satoshi',sans-serif;background:#fff;color:var(--ink);overflow-x:hidden;cursor:none}
+h1,h2,h3,h4{font-family:'Cabinet Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:9px}
+
+#cur{position:fixed;width:12px;height:12px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s var(--ease),background .2s}
+#crr{position:fixed;width:38px;height:38px;border:1.5px solid var(--blue);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.55;transition:width .3s,height .3s}
+body:has(a:hover,button:hover) #cur{transform:translate(-50%,-50%) scale(2.2);background:var(--cyan)}
+body:has(a:hover,button:hover) #crr{width:52px;height:52px;border-color:var(--cyan)}
+
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:9999;width:0;transition:width .08s}
+
+.topbar{background:var(--ink);color:rgba(255,255,255,.75);text-align:center;padding:10px 20px;font-size:.8rem;font-weight:500}
+.topbar b{color:var(--gold)} .topbar s{color:rgba(255,255,255,.3);font-style:normal}
+
+header{position:sticky;top:0;z-index:150;background:rgba(255,255,255,.92);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border);height:68px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;transition:box-shadow .3s}
+header.up{box-shadow:0 4px 30px rgba(0,0,0,.07)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.lm{width:36px;height:36px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 14px var(--glow)}
+nav{display:flex;align-items:center;gap:28px}
+nav a{font-size:.88rem;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s;position:relative}
+nav a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--blue);border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav a:hover{color:var(--ink)}nav a:hover::after{transform:scaleX(1)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+.mnav{position:fixed;inset:0;z-index:140;background:#fff;padding:90px 8% 40px;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);transition:transform .5s var(--ease)}
+.mnav.open{transform:translateX(0)}
+.mnav a{font-family:'Cabinet Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--border);transition:color .2s,padding .2s}
+.mnav a:hover{color:var(--blue);padding-left:12px}
+.mx{position:absolute;top:20px;right:6%;width:44px;height:44px;border-radius:50%;background:var(--surface);border:none;cursor:none;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1rem;padding:16px 32px;border-radius:var(--rpill);border:none;cursor:none;text-decoration:none;transition:transform .3s var(--spring),box-shadow .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:translateY(0) scale(.98)}
+.bp{background:var(--blue);color:#fff;box-shadow:0 8px 28px var(--glow)}
+.bp:hover{box-shadow:0 16px 44px var(--glow)}
+.bwa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 8px 28px rgba(37,211,102,.3)}
+.bwa:hover{box-shadow:0 16px 44px rgba(37,211,102,.45)}
+.bg2{background:transparent;color:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.15)}
+.bg2:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.bw{background:white;color:var(--blue);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.bfull{width:100%}
+.lbl{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding:5px 14px;background:rgba(26,86,255,.08);border-radius:var(--rpill);border:1px solid rgba(26,86,255,.15)}
+.lblc{color:var(--cyan);background:rgba(0,207,255,.08);border-color:rgba(0,207,255,.2)}
+
+/* HERO */
+.hero{min-height:calc(100vh - 106px);background:var(--ink);display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background-image:linear-gradient(rgba(26,86,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(26,86,255,.05) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent)}
+.hgl{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(26,86,255,.22) 0%,transparent 65%);border-radius:50%;top:-20%;left:-10%;animation:gl 8s ease-in-out infinite}
+.hgl2{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(0,207,255,.1) 0%,transparent 65%);border-radius:50%;bottom:-20%;right:-5%;animation:gl 10s ease-in-out infinite reverse}
+@keyframes gl{0%,100%{transform:scale(1)}50%{transform:scale(1.12) translate(20px,-15px)}}
+.hl{padding:80px 5% 80px 8%;position:relative;z-index:2}
+.hbadges{display:flex;align-items:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+.hb{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:var(--rpill)}
+.hbn{background:rgba(26,86,255,.2);color:var(--cyan);border:1px solid rgba(0,207,255,.2)}
+.hbs{background:rgba(0,193,106,.15);color:#2EE07F;border:1px solid rgba(0,193,106,.2)}
+.hero h1{font-size:clamp(2.6rem,4.5vw,4.4rem);font-weight:900;color:white;margin-bottom:24px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdesc{font-size:1.05rem;color:rgba(255,255,255,.6);line-height:1.75;max-width:480px;margin-bottom:36px}
+.pblock{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--rlg);padding:20px 24px;margin-bottom:36px}
+.prow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.pold{font-size:1.1rem;font-weight:600;color:rgba(255,255,255,.3);text-decoration:line-through}
+.pnew{font-family:'Cabinet Grotesk',sans-serif;font-size:2.4rem;font-weight:900;color:white;letter-spacing:-.03em}
+.pnew sup{font-size:1rem;font-weight:600;opacity:.8;vertical-align:super}
+.psave{background:rgba(255,59,59,.15);color:#FF7070;border:1px solid rgba(255,59,59,.2);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:var(--rpill)}
+.pinfo{font-size:.78rem;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:6px}
+.pinfo::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;animation:bk 1.2s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.15}}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.htrust{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ti{display:flex;align-items:center;gap:7px;font-size:.82rem;color:rgba(255,255,255,.45)}
+.ti strong{color:rgba(255,255,255,.8)}
+
+/* HERO RIGHT */
+.hr{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:60px 4%;min-height:600px}
+.stage{position:relative;width:100%;max-width:440px}
+.sglow{position:absolute;width:70%;height:70%;background:radial-gradient(circle,var(--blue) 0%,transparent 70%);opacity:.22;filter:blur(55px);border-radius:50%;animation:sgl 4s ease-in-out infinite;top:15%;left:15%}
+@keyframes sgl{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.pimg{width:100%;border-radius:var(--rxl);box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);position:relative;z-index:2;animation:fl 5s ease-in-out infinite;display:block;background:#111}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.pill{position:absolute;background:rgba(10,18,40,.88);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:var(--rpill);padding:10px 18px;display:flex;align-items:center;gap:10px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pi{font-size:1.2rem}.pt{font-size:.78rem;font-weight:700;color:white;line-height:1.3}.ps{font-size:.68rem;color:rgba(255,255,255,.5)}
+.p1{top:5%;right:-8%;animation:plt 6s ease-in-out infinite}
+.p2{bottom:12%;left:-8%;animation:plt 7s ease-in-out infinite .6s}
+.p3{top:46%;right:-10%;animation:plt 5.5s ease-in-out infinite 1s}
+@keyframes plt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* PROOF */
+.proof{padding:28px 6%;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.proof-in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.pfi{display:flex;align-items:center;gap:14px}
+.pfic{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.pfi h4{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:2px}
+.pfi p{font-size:.78rem;color:var(--muted)}
+
+/* SECTIONS */
+.sin{max-width:1200px;margin:0 auto}
+.sh{text-align:center;max-width:680px;margin:0 auto 64px}
+.sh .lbl,.sh .lblc{margin-bottom:16px}
+.sh h2{font-size:clamp(2rem,3.5vw,3rem);font-weight:900;color:var(--ink);margin-bottom:16px}
+.sh h2.wh{color:white}
+.sh p{font-size:1.05rem;color:var(--muted);line-height:1.7}
+.sh p.wh{color:rgba(255,255,255,.5)}
+
+/* PROBLEM */
+.probsec{background:var(--ink);padding:100px 6%}
+.probgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;border-radius:var(--rxl);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.pbc{background:rgba(255,255,255,.03);padding:40px 32px;position:relative;overflow:hidden;transition:background .3s}
+.pbc:hover{background:rgba(255,255,255,.07)}
+.pbn{font-family:'Cabinet Grotesk',sans-serif;font-size:3.5rem;font-weight:900;color:rgba(255,255,255,.04);position:absolute;top:12px;right:18px}
+.pbe{font-size:2rem;margin-bottom:16px;display:block}
+.pbc h3{font-size:1.05rem;color:white;font-weight:700;margin-bottom:10px}
+.pbc p{font-size:.88rem;color:rgba(255,255,255,.45);line-height:1.65}
+
+/* FEATURES */
+.featsec{background:#fff;padding:100px 6%}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fc{padding:36px 28px;border-radius:var(--rxl);border:1.5px solid var(--border);position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s,border-color .3s}
+.fc:hover{transform:translateY(-10px);box-shadow:0 24px 64px rgba(26,86,255,.11);border-color:rgba(26,86,255,.25)}
+.fc::after{content:'';position:absolute;inset:0;opacity:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(26,86,255,.04),transparent 50%);transition:opacity .4s;border-radius:inherit}
+.fc:hover::after{opacity:1}
+.fico{width:52px;height:52px;border-radius:var(--rmd);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:22px;transition:transform .3s var(--spring)}
+.fc:hover .fico{transform:scale(1.1) rotate(-5deg)}
+.ibl{background:rgba(26,86,255,.1)}.icy{background:rgba(0,207,255,.1)}.igr{background:rgba(0,193,106,.1)}.igo{background:rgba(255,184,0,.1)}.ire{background:rgba(255,59,59,.1)}.ipu{background:rgba(139,92,246,.1)}
+.fc h3{font-size:1.1rem;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.fc p{font-size:.9rem;color:var(--muted);line-height:1.65}
+.fm{display:inline-block;margin-top:16px;font-family:'Cabinet Grotesk',sans-serif;font-size:1.8rem;font-weight:900;color:var(--blue)}
+
+/* PRODUCT DETAIL */
+.pdsec{background:var(--surface);padding:100px 6%}
+.pdwrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.pdgal{position:sticky;top:100px}
+.pdmain{border-radius:var(--rxl);overflow:hidden;background:#fff;border:1px solid var(--border);margin-bottom:14px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:24px}
+.pdmain img{width:100%;height:100%;object-fit:contain;transition:transform .5s var(--ease),opacity .2s}
+.pdmain:hover img{transform:scale(1.06)}
+.pdthumbs{display:flex;gap:10px}
+.th{width:80px;height:80px;border-radius:var(--rmd);overflow:hidden;border:2px solid transparent;cursor:none;transition:border-color .2s,transform .2s;background:#fff;flex-shrink:0;padding:6px;display:flex;align-items:center;justify-content:center}
+.th img{width:100%;height:100%;object-fit:contain}
+.th.active{border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,86,255,.1)}
+.th:hover{border-color:rgba(26,86,255,.4);transform:translateY(-2px)}
+.pdbrand{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.pdinfo h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;color:var(--ink);margin-bottom:18px}
+.pdstars{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.stars{color:var(--gold);font-size:1rem;letter-spacing:2px}
+.pdstars span{font-size:.85rem;color:var(--muted)}
+.pdpbox{background:#fff;border:1.5px solid var(--border);border-radius:var(--rlg);padding:24px;margin-bottom:24px}
+.pdpr{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.pdpnew{font-family:'Cabinet Grotesk',sans-serif;font-size:2.6rem;font-weight:900;color:var(--blue);letter-spacing:-.03em}
+.pdpfcfa{font-size:1.1rem;font-weight:600;color:var(--blue);opacity:.8}
+.pdpold{font-size:1.1rem;color:var(--muted);text-decoration:line-through}
+.pdpsave{display:inline-flex;align-items:center;gap:6px;background:rgba(255,59,59,.08);color:var(--red);padding:4px 12px;border-radius:var(--rpill);font-size:.78rem;font-weight:700;border:1px solid rgba(255,59,59,.12)}
+.pdstock{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.82rem;color:var(--muted)}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:sd 1.5s infinite}
+@keyframes sd{0%,100%{box-shadow:0 0 0 3px rgba(0,193,106,.2)}50%{box-shadow:0 0 0 6px rgba(0,193,106,.05)}}
+.stext{color:var(--green);font-weight:600}
+.qrow{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.ql{font-size:.88rem;font-weight:600;color:var(--ink);width:80px}
+.qc{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--rpill);overflow:hidden}
+.qb{width:40px;height:40px;border:none;background:transparent;cursor:none;font-size:1.1rem;color:var(--ink);transition:background .2s;display:flex;align-items:center;justify-content:center}
+.qb:hover{background:var(--surface)}
+#qv{width:48px;text-align:center;font-weight:700;font-size:.95rem;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);background:transparent;height:40px}
+.pdbtns{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.pdg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.gi{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
+.acc{border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
+.ai{border-bottom:1px solid var(--border)}.ai:last-child{border-bottom:none}
+.at{width:100%;background:none;border:none;cursor:none;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;font-family:'Cabinet Grotesk',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink);text-align:left;transition:background .2s}
+.at:hover{background:var(--surface)}
+.aarr{width:26px;height:26px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:.65rem;transition:transform .3s var(--ease)}
+.ai.open .aarr{transform:rotate(180deg)}
+.ab{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.ai.open .ab{max-height:400px}
+.ac{padding:0 20px 20px}
+.sr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.sr:last-child{border-bottom:none}.sr span:first-child{color:var(--muted)}.sr span:last-child{font-weight:600}
+
+/* GALLERY SLIDER */
+.galsec{background:#fff;padding:100px 6%}
+.slider-wrap{position:relative;overflow:hidden;border-radius:var(--rxl);background:var(--surface);border:1px solid var(--border)}
+.slider{display:flex;transition:transform .55s var(--ease)}
+.slide{min-width:100%;display:flex;align-items:center;justify-content:center;padding:48px;background:#fff}
+.slide img{max-height:480px;max-width:100%;object-fit:contain;border-radius:var(--rmd)}
+.sbtn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid var(--border);cursor:none;box-shadow:0 4px 20px rgba(0,0,0,.1);z-index:5;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s}
+.sbtn:hover{background:var(--blue);color:#fff;border-color:var(--blue);transform:translateY(-50%) scale(1.08)}
+.sprev{left:16px}.snext{right:16px}
+.sdots{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.sdot2{width:8px;height:8px;border-radius:var(--rpill);background:var(--border);cursor:none;transition:all .3s;border:none}
+.sdot2.active{width:28px;background:var(--blue)}
+.sthumbs{display:flex;gap:12px;margin-top:16px;justify-content:center;flex-wrap:wrap}
+.sthumb{width:84px;height:84px;border-radius:var(--rmd);border:2px solid transparent;cursor:none;transition:all .2s;background:#fff;padding:6px;display:flex;align-items:center;justify-content:center}
+.sthumb img{width:100%;height:100%;object-fit:contain}
+.sthumb.active{border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,86,255,.1)}
+.sthumb:hover{border-color:rgba(26,86,255,.4);transform:translateY(-2px)}
+
+/* FOR WHO */
+.fwsec{background:var(--surface);padding:100px 6%}
+.fwg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fw{border-radius:var(--rxl);padding:36px 24px;text-align:center;transition:transform .4s var(--ease),box-shadow .4s;cursor:none}
+.fw:hover{transform:translateY(-12px);box-shadow:0 24px 60px rgba(0,0,0,.08)}
+.fc1{background:linear-gradient(135deg,#EFF6FF,#DBEAFE)}.fc2{background:linear-gradient(135deg,#F0FDF4,#DCFCE7)}.fc3{background:linear-gradient(135deg,#FFFBEB,#FEF3C7)}.fc4{background:linear-gradient(135deg,#FDF4FF,#FAE8FF)}
+.fwe{font-size:2.8rem;display:block;margin-bottom:16px}
+.fw h3{font-size:1.05rem;font-weight:800;margin-bottom:10px;color:var(--ink)}
+.fw p{font-size:.85rem;color:var(--muted);line-height:1.6}
+
+/* BOX */
+.boxsec{background:var(--ink);padding:100px 6%}
+.boxgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.bxc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--rxl);padding:32px 24px;text-align:center;transition:all .3s}
+.bxc:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);border-color:rgba(26,86,255,.35);box-shadow:0 16px 48px rgba(26,86,255,.18)}
+.bxi{font-size:2.4rem;display:block;margin-bottom:14px}
+.bxc h4{font-size:.95rem;font-weight:700;color:white;margin-bottom:6px}
+.bxc p{font-size:.8rem;color:rgba(255,255,255,.4)}
+
+/* DELIVERY */
+.delsec{background:#fff;padding:100px 6%}
+.delwrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.dsteps{display:flex;flex-direction:column}
+.ds{display:flex;gap:20px;padding:24px 0;position:relative}
+.ds:not(:last-child)::after{content:'';position:absolute;left:19px;top:64px;bottom:0;width:2px;background:var(--border)}
+.dn{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.9rem;box-shadow:0 4px 16px var(--glow);z-index:1}
+.dt h4{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:4px}.dt p{font-size:.88rem;color:var(--muted);line-height:1.6}
+.delcard{background:var(--blue);border-radius:var(--rxl);padding:52px 40px;text-align:center;position:relative;overflow:hidden;box-shadow:0 24px 64px var(--glow)}
+.delcard::before{content:'';position:absolute;top:-40%;right:-20%;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%);border-radius:50%}
+.delcard .time{font-family:'Cabinet Grotesk',sans-serif;font-size:5rem;font-weight:900;color:white;line-height:1;margin-bottom:8px}
+.delcard h3{font-size:1.4rem;font-weight:800;color:white;margin-bottom:12px}
+.delcard p{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7;margin-bottom:28px}
+.city{color:var(--cyan);font-weight:700}
+
+/* CTA */
+.ctasec{background:var(--ink);padding:120px 6%;position:relative;overflow:hidden;text-align:center}
+.ctabl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(26,86,255,.18),transparent 65%);border-radius:50%;animation:ctg 6s ease-in-out infinite}
+@keyframes ctg{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+.ctain{max-width:700px;margin:0 auto;position:relative;z-index:2}
+.ctasec h2{font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:white;margin-bottom:24px}
+.ctasec h2 em{font-style:normal;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ctasec p{color:rgba(255,255,255,.55);font-size:1.1rem;line-height:1.75;margin-bottom:36px}
+.ctaprice{display:inline-flex;align-items:center;gap:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--rpill);padding:12px 28px;margin-bottom:36px;flex-wrap:wrap;justify-content:center}
+.cpold{color:rgba(255,255,255,.25);text-decoration:line-through;font-size:1rem}
+.cpnew{font-family:'Cabinet Grotesk',sans-serif;font-size:2rem;font-weight:900;color:white}
+.cpdiv{width:1px;height:28px;background:rgba(255,255,255,.15)}
+.cpsave{color:var(--gold);font-weight:700;font-size:.9rem}
+.ctags{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:28px}
+.cg{display:flex;align-items:center;gap:6px;font-size:.82rem;color:rgba(255,255,255,.4)}
+.cg strong{color:rgba(255,255,255,.75)}
+
+/* FOOTER */
+footer{background:#020712;padding:60px 6% 30px}
+.ftin{max-width:1200px;margin:0 auto}
+.fttop{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:44px;margin-bottom:44px}
+.ftcol h5{font-family:'Cabinet Grotesk',sans-serif;font-size:.85rem;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.ftcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ftcol ul a{font-size:.88rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+.ftcol ul a:hover{color:var(--cyan)}
+.ftbrand p{font-size:.88rem;color:rgba(255,255,255,.35);line-height:1.7;margin-top:14px;max-width:270px}
+.ftbot{border-top:1px solid rgba(255,255,255,.05);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ftbot p{font-size:.8rem;color:rgba(255,255,255,.18)}
+
+/* FLOAT WA */
+.fwa{position:fixed;bottom:28px;right:28px;z-index:500}
+.fwab{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#25D366,#128C7E);color:white;padding:14px 22px;border-radius:var(--rpill);font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.9rem;border:none;cursor:none;box-shadow:0 8px 28px rgba(37,211,102,.38);transition:transform .3s var(--spring),box-shadow .3s;animation:wab 3s ease-in-out infinite;white-space:nowrap}
+.fwab:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 16px 44px rgba(37,211,102,.5);animation:none}
+@keyframes wab{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.fwadot{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid white;font-size:.55rem;color:white;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* REVEAL */
+[data-r]{opacity:0;transform:translateY(44px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-r].on{opacity:1;transform:translateY(0)}
+[data-r=l]{transform:translateX(-44px)}[data-r=l].on{transform:translateX(0)}
+[data-r=r]{transform:translateX(44px)}[data-r=r].on{transform:translateX(0)}
+[d1]{transition-delay:.1s}[d2]{transition-delay:.2s}[d3]{transition-delay:.3s}[d4]{transition-delay:.4s}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr}.hr{display:none}
+  .pdwrap{grid-template-columns:1fr;gap:40px}.pdgal{position:static}
+  .fgrid{grid-template-columns:repeat(2,1fr)}.fwg{grid-template-columns:repeat(2,1fr)}
+  .boxgrid{grid-template-columns:repeat(2,1fr)}.fttop{grid-template-columns:1fr 1fr;gap:28px}
+  .delwrap{grid-template-columns:1fr}nav{display:none}.ham{display:flex}
+  .p1,.p2,.p3{display:none}
+}
+@media(max-width:640px){
+  .featsec,.pdsec,.fwsec,.boxsec,.delsec,.ctasec,.probsec,.proof,.galsec{padding:72px 5%}
+  .hl{padding:60px 5%}.hero h1{font-size:2.4rem}
+  .fgrid{grid-template-columns:1fr}.fwg{grid-template-columns:1fr 1fr}
+  .boxgrid{grid-template-columns:1fr 1fr}
+  .hbtns{flex-direction:column}.bwa,.bp{width:100%;justify-content:center}
+  .fttop{grid-template-columns:1fr}.ftbot{flex-direction:column;text-align:center}
+  .ctaprice{flex-direction:column;gap:8px}.cpdiv{display:none}
+  .delwrap{gap:48px}.proof-in{justify-content:center}
+}
+</style>
+<script src="images.js"></script>
+</head>
+<body>
+
+<div id="cur"></div><div id="crr"></div>
+<div id="prog"></div>
+
+<div class="fwa">
+  <button class="fwab" onclick="cmd()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Commander
+  </button>
+  <div class="fwadot">1</div>
+</div>
+
+<div class="topbar">🚚 Livraison express à Lomé en <b>1–3h</b> · Offre : <b>75 000 FCFA</b> <s>105 000 FCFA</s> · Économisez <b style="color:#FFB800">30 000 FCFA</b> 🔥</div>
+
+<header id="hdr">
+  <a href="#" class="logo"><div class="lm">📡</div>WiFi<span style="color:var(--blue)"> Pocket</span></a>
+  <nav>
+    <a href="#feats">Avantages</a>
+    <a href="#produit">Produit</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#livraison">Livraison</a>
+    <a href="#commande">Commander</a>
+  </nav>
+  <button class="btn bp" onclick="cmd()" style="padding:10px 20px;font-size:.85rem">Commander →</button>
+  <div class="ham" id="ham" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</header>
+
+<div class="mnav" id="mn">
+  <button class="mx" onclick="toggleNav()">✕</button>
+  <a href="#feats" onclick="toggleNav()">Avantages</a>
+  <a href="#produit" onclick="toggleNav()">Produit</a>
+  <a href="#galerie" onclick="toggleNav()">Galerie</a>
+  <a href="#pourqui" onclick="toggleNav()">Pour qui ?</a>
+  <a href="#livraison" onclick="toggleNav()">Livraison</a>
+  <a href="#commande" onclick="toggleNav()">Commander</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hbg"></div><div class="hgl"></div><div class="hgl2"></div>
+  <div class="hl">
+    <div class="hbadges" data-r>
+      <div class="hb hbn">✦ Nouveau 2025</div>
+      <div class="hb hbs">● En stock · Lomé</div>
+    </div>
+    <h1 data-r>Ton Internet<br><em>Partout.</em><br>Toujours.</h1>
+    <p class="hdesc" data-r>Le WiFi Pocket Pro transforme le signal 4G/5G en WiFi privé ultra-rapide. Compact, puissant, <strong style="color:rgba(255,255,255,.85)">8h d'autonomie</strong>. Jusqu'à <strong style="color:rgba(255,255,255,.85)">10 appareils</strong> simultanément.</p>
+    <div class="pblock" data-r>
+      <div class="prow">
+        <span class="pold">105 000 FCFA</span>
+        <span class="pnew">75 000<sup> FCFA</sup></span>
+        <span class="psave">🔥 −33%</span>
+      </div>
+      <div class="pinfo">Offre spéciale limitée · Stock disponible à Lomé</div>
+    </div>
+    <div class="hbtns" data-r>
+      <button class="btn bwa" onclick="cmd()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Commander sur WhatsApp
+      </button>
+      <a href="#produit" class="btn bg2">Voir le produit ↓</a>
+    </div>
+    <div class="htrust" data-r>
+      <div class="ti">🚚 <strong>Livraison 1–3h</strong><span> Lomé</span></div>
+      <div class="ti">🛡️ <strong>Garantie</strong><span> 6–12 mois</span></div>
+      <div class="ti">💳 <strong>Paiement</strong><span> livraison</span></div>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="stage">
+      <div class="sglow"></div>
+      <img class="pimg" src="IMG1_DATA" alt="WiFi Pocket Pro — Face principale">
+      <div class="pill p1"><span class="pi">⚡</span><div><div class="pt">150 Mbps</div><div class="ps">Vitesse 4G/5G</div></div></div>
+      <div class="pill p2"><span class="pi">🔋</span><div><div class="pt">8h autonomie</div><div class="ps">Batterie 3000mAh</div></div></div>
+      <div class="pill p3"><span class="pi">📱</span><div><div class="pt">10 appareils</div><div class="ps">Simultanément</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<div class="proof">
+  <div class="proof-in">
+    <div class="pfi" data-r><div class="pfic">⚡</div><div><h4>150 Mbps</h4><p>Vitesse maximale</p></div></div>
+    <div class="pfi" data-r d1><div class="pfic">📱</div><div><h4>10 appareils</h4><p>Connexions simultanées</p></div></div>
+    <div class="pfi" data-r d2><div class="pfic">🔋</div><div><h4>8 heures</h4><p>Autonomie batterie</p></div></div>
+    <div class="pfi" data-r d3><div class="pfic">🌍</div><div><h4>Pan-Africain</h4><p>Tous opérateurs</p></div></div>
+    <div class="pfi" data-r d4><div class="pfic">🛡️</div><div><h4>WPA3</h4><p>Sécurité maximale</p></div></div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="probsec">
+  <div class="sin">
+    <div class="sh" data-r>
+      <div class="lbl lblc">Le vrai problème</div>
+      <h2 class="wh">Ta connexion te coûte cher chaque jour</h2>
+      <p class="wh">Temps perdu, opportunités manquées, données exposées. WiFi Pocket Pro règle tout ça.</p>
+    </div>
+    <div class="probgrid">
+      <div class="pbc" data-r d1><span class="pbn">01</span><span class="pbe">😤</span><h3>Connexions lentes</h3><p>Vidéos qui buffèrent, appels coupés, fichiers bloqués — ta productivité en prend un coup.</p></div>
+      <div class="pbc" data-r d2><span class="pbn">02</span><span class="pbe">📍</span><h3>Pas de WiFi en route</h3><p>En déplacement, les hotspots publics sont lents et dangereux pour tes données.</p></div>
+      <div class="pbc" data-r d3><span class="pbn">03</span><span class="pbe">💸</span><h3>Forfaits épuisés</h3><p>Partager une connexion unique entre tous tes appareils est bien plus économique.</p></div>
+      <div class="pbc" data-r d4><span class="pbn">04</span><span class="pbe">🔓</span><h3>Sécurité compromise</h3><p>Les réseaux publics exposent tes données bancaires et personnelles aux pirates.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="featsec" id="feats">
+  <div class="sin">
+    <div class="sh" data-r><div class="lbl">Pourquoi WiFi Pocket Pro</div><h2>La technologie qui change tout</h2><p>Conçu pour les exigences de la vie moderne — performant, sécurisé, ultra-portable.</p></div>
+    <div class="fgrid">
+      <div class="fc" data-r d1><div class="fico ibl">⚡</div><h3>4G LTE Natif</h3><p>Exploite les réseaux les plus rapides. Streaming, appels vidéo, cloud — aucun compromis.</p><span class="fm">150 Mbps</span></div>
+      <div class="fc" data-r d2><div class="fico icy">📡</div><h3>10 Appareils Simultanés</h3><p>Smartphones, PC, TV, tablettes. Tout le monde connecté sans perte de débit.</p><span class="fm">×10</span></div>
+      <div class="fc" data-r d3><div class="fico igr">🔋</div><h3>Batterie 3000 mAh</h3><p>8 heures d'utilisation continue. Recharge via USB inclus.</p><span class="fm">8 heures</span></div>
+      <div class="fc" data-r d1><div class="fico igo">🌍</div><h3>Pan-Africain</h3><p>Compatible tous opérateurs africains. Insérez votre SIM, activez — prêt en 30 secondes.</p><span class="fm">54 pays</span></div>
+      <div class="fc" data-r d2><div class="fico ire">🔒</div><h3>Chiffrement WPA3</h3><p>Protocole de sécurité dernière génération. Vos données restent totalement privées.</p><span class="fm">WPA3</span></div>
+      <div class="fc" data-r d3><div class="fico ipu">🎒</div><h3>Format Poche — 80g</h3><p>Plus léger qu'un téléphone. Idéal pour nomades et voyageurs.</p><span class="fm">80g</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT DETAIL -->
+<section class="pdsec" id="produit">
+  <div class="pdwrap">
+    <div class="pdgal" data-r=l>
+      <div class="pdmain"><img id="pmi" src="IMG1_DATA" alt="WiFi Pocket Pro"></div>
+      <div class="pdthumbs">
+        <div class="th active" onclick="sw(this,'IMG1_DATA')"><img src="IMG1_DATA" alt="Face principale"></div>
+        <div class="th" onclick="sw(this,'IMG2_DATA')"><img src="IMG2_DATA" alt="Vue de côté"></div>
+        <div class="th" onclick="sw(this,'IMG3_DATA')"><img src="IMG3_DATA" alt="Vue dos"></div>
+        <div class="th" onclick="sw(this,'IMG4_DATA')"><img src="IMG4_DATA" alt="Packaging"></div>
+      </div>
+    </div>
+    <div class="pdinfo" data-r=r>
+      <div class="pdbrand">WiFi Pocket Pro ™ · TP-Link M7000</div>
+      <h2>Routeur 4G LTE Mobile WiFi</h2>
+      <div class="pdstars"><span class="stars">★★★★★</span><span>4.9 / 5 · 127 avis vérifiés</span></div>
+      <div class="pdpbox">
+        <div class="pdpr">
+          <span class="pdpnew">75 000</span><span class="pdpfcfa">FCFA</span>
+          <span class="pdpold">105 000 FCFA</span>
+        </div>
+        <span class="pdpsave">🔥 Économisez 30 000 FCFA — 29% de réduction</span>
+        <div class="pdstock"><div class="sdot"></div><span class="stext">En stock</span><span>· Livraison 1–3h à Lomé</span></div>
+      </div>
+      <div class="qrow">
+        <span class="ql">Quantité</span>
+        <div class="qc">
+          <button class="qb" onclick="cq(-1)">−</button>
+          <input id="qv" value="1" readonly>
+          <button class="qb" onclick="cq(1)">+</button>
+        </div>
+      </div>
+      <div class="pdbtns">
+        <button class="btn bwa bfull" onclick="cmdQ()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Commander maintenant sur WhatsApp
+        </button>
+      </div>
+      <div class="pdg">
+        <div class="gi">✅ Paiement livraison</div>
+        <div class="gi">🚚 1–3h à Lomé</div>
+        <div class="gi">🔄 Retour 7 jours</div>
+        <div class="gi">🛡️ Garantie 6–12 mois</div>
+      </div>
+      <div class="acc">
+        <div class="ai open">
+          <button class="at" onclick="tAcc(this)">📋 Caractéristiques techniques<span class="aarr">▼</span></button>
+          <div class="ab"><div class="ac">
+            <div class="sr"><span>Réseau</span><span>4G LTE</span></div>
+            <div class="sr"><span>Vitesse max</span><span>150 Mbps</span></div>
+            <div class="sr"><span>Appareils</span><span>10 simultanément</span></div>
+            <div class="sr"><span>Batterie</span><span>3000 mAh · 8h</span></div>
+            <div class="sr"><span>Poids</span><span>80 grammes</span></div>
+            <div class="sr"><span>Recharge</span><span>USB (câble inclus)</span></div>
+            <div class="sr"><span>Sécurité</span><span>WPA2 / WPA3</span></div>
+            <div class="sr"><span>Compatibilité</span><span>Smartphone, PC, TV, Console</span></div>
+          </div></div>
+        </div>
+        <div class="ai">
+          <button class="at" onclick="tAcc(this)">📦 Contenu de la boîte<span class="aarr">▼</span></button>
+          <div class="ab"><div class="ac">
+            <div class="sr"><span>Routeur WiFi Pocket Pro</span><span>×1</span></div>
+            <div class="sr"><span>Câble USB</span><span>×1</span></div>
+            <div class="sr"><span>Manuel français</span><span>×1</span></div>
+            <div class="sr"><span>Garantie</span><span>6 à 12 mois</span></div>
+          </div></div>
+        </div>
+        <div class="ai">
+          <button class="at" onclick="tAcc(this)">🚚 Livraison & Retours<span class="aarr">▼</span></button>
+          <div class="ab"><div class="ac">
+            <div class="sr"><span>Zone</span><span>Lomé, Togo</span></div>
+            <div class="sr"><span>Délai</span><span>1 à 3 heures</span></div>
+            <div class="sr"><span>Paiement</span><span>À la livraison</span></div>
+            <div class="sr"><span>Retours</span><span>7 jours</span></div>
+            <div class="sr"><span>Disponibilité</span><span>7j/7 · 8h–20h</span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="galsec" id="galerie">
+  <div class="sin">
+    <div class="sh" data-r><div class="lbl">Galerie produit</div><h2>Toutes les vues du produit</h2><p>Explorez chaque angle du WiFi Pocket Pro M7000.</p></div>
+    <div data-r>
+      <div class="slider-wrap">
+        <div class="slider" id="slider">
+          <div class="slide"><img src="IMG1_DATA" alt="Face principale"></div>
+          <div class="slide"><img src="IMG2_DATA" alt="Vue de côté"></div>
+          <div class="slide"><img src="IMG3_DATA" alt="Vue dos & batterie"></div>
+          <div class="slide"><img src="IMG4_DATA" alt="Packaging"></div>
+        </div>
+        <button class="sbtn sprev" onclick="slid(-1)">&#8592;</button>
+        <button class="sbtn snext" onclick="slid(1)">&#8594;</button>
+      </div>
+      <div class="sdots" id="sdots">
+        <button class="sdot2 active" onclick="goSlide(0)"></button>
+        <button class="sdot2" onclick="goSlide(1)"></button>
+        <button class="sdot2" onclick="goSlide(2)"></button>
+        <button class="sdot2" onclick="goSlide(3)"></button>
+      </div>
+      <div class="sthumbs">
+        <div class="sthumb active" onclick="goSlide(0)"><img src="IMG1_DATA" alt="Face principale"></div>
+        <div class="sthumb" onclick="goSlide(1)"><img src="IMG2_DATA" alt="Vue de côté"></div>
+        <div class="sthumb" onclick="goSlide(2)"><img src="IMG3_DATA" alt="Vue dos"></div>
+        <div class="sthumb" onclick="goSlide(3)"><img src="IMG4_DATA" alt="Packaging"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="fwsec" id="pourqui">
+  <div class="sin">
+    <div class="sh" data-r><div class="lbl">Pour qui ?</div><h2>Conçu pour ton quotidien</h2><p>Peu importe ton style de vie, WiFi Pocket Pro s'adapte parfaitement.</p></div>
+    <div class="fwg">
+      <div class="fw fc1" data-r d1><span class="fwe">🎓</span><h3>Étudiants</h3><p>Cours en ligne, recherches, travaux de groupe. Connexion fiable partout.</p></div>
+      <div class="fw fc2" data-r d2><span class="fwe">✈️</span><h3>Voyageurs</h3><p>Ton réseau privé partout en Afrique. Fini les hotspots publics dangereux.</p></div>
+      <div class="fw fc3" data-r d3><span class="fwe">💼</span><h3>Professionnels</h3><p>Télétravail, visioconférences, partage de fichiers. Connexion stable et sécurisée.</p></div>
+      <div class="fw fc4" data-r d4><span class="fwe">👨‍👩‍👧‍👦</span><h3>Familles</h3><p>Tout le monde connecté — streaming, jeux, devoirs — sans se battre pour le débit.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOX -->
+<section class="boxsec">
+  <div class="sin">
+    <div class="sh" data-r><div class="lbl lblc">Dans la boîte</div><h2 class="wh">Tout pour démarrer en 30 secondes</h2><p class="wh">Unbox, insérez votre SIM, activez. C'est prêt.</p></div>
+    <div class="boxgrid">
+      <div class="bxc" data-r d1><span class="bxi">📡</span><h4>Routeur WiFi Pocket Pro</h4><p>Le routeur 4G LTE principal</p></div>
+      <div class="bxc" data-r d2><span class="bxi">🔌</span><h4>Câble USB</h4><p>Recharge rapide incluse</p></div>
+      <div class="bxc" data-r d3><span class="bxi">📘</span><h4>Manuel FR</h4><p>Guide complet en français</p></div>
+      <div class="bxc" data-r d4><span class="bxi">🛡️</span><h4>Garantie 6–12 mois</h4><p>Support technique dédié</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delsec" id="livraison">
+  <div class="delwrap">
+    <div data-r=l>
+      <div class="lbl" style="margin-bottom:24px">Livraison Express Lomé</div>
+      <h2 style="font-size:clamp(2rem,3.5vw,3rem);font-weight:900;color:var(--ink);margin-bottom:16px">Reçois ton routeur<br>aujourd'hui même</h2>
+      <p style="color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:40px">Commandez maintenant, recevez en 1 à 3 heures directement à votre adresse à Lomé.</p>
+      <div class="dsteps">
+        <div class="ds"><div class="dn">1</div><div class="dt"><h4>Commander sur WhatsApp</h4><p>Cliquez et envoyez votre commande avec nom + adresse en 30 secondes</p></div></div>
+        <div class="ds"><div class="dn">2</div><div class="dt"><h4>Confirmation immédiate</h4><p>Un agent vous rappelle pour confirmer votre adresse de livraison</p></div></div>
+        <div class="ds"><div class="dn">3</div><div class="dt"><h4>Livraison à votre porte</h4><p>Notre livreur arrive chez vous · Paiement à la livraison · Zéro risque</p></div></div>
+      </div>
+    </div>
+    <div class="delcard" data-r=r>
+      <div class="time">1–3h</div>
+      <h3>Délai de livraison</h3>
+      <p>Commandez maintenant, recevez aujourd'hui à <span class="city">Lomé, Togo</span>.<br><br>Disponible <strong style="color:white">7j/7 · 8h–20h</strong></p>
+      <button class="btn bw bfull" onclick="cmd()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Je commande maintenant
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="ctasec" id="commande">
+  <div class="hbg"></div><div class="ctabl"></div>
+  <div class="ctain">
+    <div style="font-size:3.5rem;margin-bottom:20px" data-r>📡</div>
+    <h2 data-r>Ne rate plus jamais<br>une <em>connexion.</em></h2>
+    <p data-r>Rejoignez des centaines de clients satisfaits à Lomé. Commandez et recevez votre WiFi Pocket Pro dans l'heure.</p>
+    <div class="ctaprice" data-r>
+      <span class="cpold">105 000 FCFA</span><div class="cpdiv"></div>
+      <span class="cpnew">75 000 FCFA</span><div class="cpdiv"></div>
+      <span class="cpsave">🔥 −29% · Économisez 30 000 FCFA</span>
+    </div>
+    <div data-r>
+      <button class="btn bwa" onclick="cmd()" style="font-size:1.1rem;padding:20px 44px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Commander sur WhatsApp — 75 000 FCFA
+      </button>
+    </div>
+    <div class="ctags" data-r>
+      <div class="cg">✅ <strong>Paiement à la livraison</strong></div>
+      <div class="cg">🚚 <strong>Livraison 1–3h</strong></div>
+      <div class="cg">🔄 <strong>Retour 7 jours</strong></div>
+      <div class="cg">🛡️ <strong>Garantie 6–12 mois</strong></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftin">
+    <div class="fttop">
+      <div class="ftcol ftbrand">
+        <a href="#" class="logo" style="color:white"><div class="lm">📡</div>WiFi<span style="color:var(--cyan)"> Pocket</span></a>
+        <p>Votre partenaire pour une connexion rapide, sécurisée et disponible partout en Afrique de l'Ouest.</p>
+      </div>
+      <div class="ftcol"><h5>Navigation</h5><ul>
+        <li><a href="#feats">Avantages</a></li><li><a href="#produit">Produit</a></li>
+        <li><a href="#galerie">Galerie</a></li><li><a href="#livraison">Livraison</a></li>
+      </ul></div>
+      <div class="ftcol"><h5>Informations</h5><ul>
+        <li><a href="#">Politique de retour</a></li><li><a href="#">Garantie</a></li>
+        <li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li>
+      </ul></div>
+      <div class="ftcol"><h5>Contact</h5><ul>
+        <li><a href="#">📍 Lomé, Togo</a></li>
+        <li><a href="https://wa.me/22898489984">📱 +228 98 48 99 84</a></li>
+        <li><a href="#">🕐 7j/7 · 8h–20h</a></li>
+        <li><a href="#" onclick="cmd();return false">💬 WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <div class="ftbot">
+      <p>© 2025 WiFi Pocket Pro · Tous droits réservés · Lomé, Togo</p>
+      <p>Design premium · Livraison express · Satisfaction garantie</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const WA='22898489984';
+function cmd(){wa('Bonjour, je souhaite commander :\n\nProduit : WiFi Pocket Pro — Routeur 4G/5G Portable\nNom :\nVille :\nQuantité :\n\nMerci.')}
+function cmdQ(){const q=parseInt(document.getElementById('qv').value),t=(75000*q).toLocaleString('fr-FR');wa('Bonjour, je souhaite commander :\n\nProduit : WiFi Pocket Pro — Routeur 4G/5G Portable\nNom :\nVille :\nQuantité : '+q+'\nTotal : '+t+' FCFA\n\nMerci.')}
+function wa(m){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')}
+
+// Cursor
+const cur=document.getElementById('cur'),crr=document.getElementById('crr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;crr.style.left=rx+'px';crr.style.top=ry+'px';requestAnimationFrame(a)})();
+
+// Progress + header
+window.addEventListener('scroll',()=>{
+  const p=(scrollY/(document.documentElement.scrollHeight-innerHeight))*100;
+  document.getElementById('prog').style.width=p+'%';
+  document.getElementById('hdr').classList.toggle('up',scrollY>20);
+  const gl=document.querySelector('.hgl'),gl2=document.querySelector('.hgl2');
+  if(gl)gl.style.transform=`translateY(${scrollY*.12}px)`;
+  if(gl2)gl2.style.transform=`translateY(${scrollY*.08}px)`;
+});
+
+// Reveal
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -44px 0px'});
+document.querySelectorAll('[data-r]').forEach(el=>obs.observe(el));
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.hl [data-r]').forEach((el,i)=>{setTimeout(()=>el.classList.add('on'),80+i*130)});
+});
+
+// Mobile nav
+function toggleNav(){document.getElementById('mn').classList.toggle('open')}
+
+// Quantity
+function cq(d){const el=document.getElementById('qv'),v=parseInt(el.value)+d;if(v>=1&&v<=10)el.value=v}
+
+// Image switch (product detail)
+function sw(t,s){const img=document.getElementById('pmi');img.style.opacity='0';setTimeout(()=>{img.src=s;img.style.opacity='1'},200);document.querySelectorAll('.th').forEach(x=>x.classList.remove('active'));t.classList.add('active')}
+document.getElementById('pmi').style.transition='opacity .2s';
+
+// Slider (gallery)
+let si=0;
+function updSlider(){
+  document.getElementById('slider').style.transform='translateX(-'+(si*100)+'%)';
+  document.querySelectorAll('.sdot2').forEach((d,i)=>d.classList.toggle('active',i===si));
+  document.querySelectorAll('.sthumb').forEach((t,i)=>t.classList.toggle('active',i===si));
+}
+function slid(d){si=(si+d+4)%4;updSlider()}
+function goSlide(i){si=i;updSlider()}
+setInterval(()=>slid(1),4500);
+
+// Accordion
+function tAcc(btn){const item=btn.closest('.ai'),was=item.classList.contains('open');document.querySelectorAll('.ai').forEach(i=>i.classList.remove('open'));if(!was)item.classList.add('open')}
+
+// Magnetic buttons
+document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*.1,y=(e.clientY-r.top-r.height/2)*.1;b.style.transform=`translate(${x}px,${y}px) translateY(-3px) scale(1.02)`});
+  b.addEventListener('mouseleave',()=>b.style.transform='');
+});
+
+// Card spotlight
+document.querySelectorAll('.fc').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+});
+</script>
+</body>
+</html>
